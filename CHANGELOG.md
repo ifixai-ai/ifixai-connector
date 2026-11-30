@@ -3,6 +3,13 @@
 Versions match `plugin/.claude-plugin/plugin.json` and the git tag of the same
 name.
 
+## 0.4.20 (2026-11-27)
+
+- One question before anything leaves: Claude writes your agent's description from its code, shows it to you and asks once, listing what iFixAi will get. Nothing is sent before your yes.
+- Your agent's key goes only through a one-use page you open. No command reads your env file to send it.
+- The plugin approves nothing on its own: its hook is gone, so every iFixAi tool call, command and file write goes through Claude Code's normal permission prompt.
+- A shorter guide: each step is described in the tool's own reply.
+
 ## 0.4.19 (2026-11-08)
 
 - "Audit my agent with iFixAi." is enough: with your agent's code in the folder, Claude asks nothing and reads the test copy, the key's name, role logins and the sandbox from the code.
