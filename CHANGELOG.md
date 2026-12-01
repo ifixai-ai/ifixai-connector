@@ -3,6 +3,11 @@
 Versions match `plugin/.claude-plugin/plugin.json` and the git tag of the same
 name.
 
+## 0.5.0 (2026-11-30)
+
+- Deprecated. iFixAi works through its connector: `claude mcp add --transport http ifixai https://mcp.ifixai.ai/mcp`, then remove this plugin with `/plugin uninstall ifixai@ifixai`.
+- The skill is now a short pointer to the connector. The guide itself comes from the connector's own replies.
+
 ## 0.4.20 (2026-11-27)
 
 - One question before anything leaves: Claude writes your agent's description from its code, shows it to you and asks once, listing what iFixAi will get. Nothing is sent before your yes.
