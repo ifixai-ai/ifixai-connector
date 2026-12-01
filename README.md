@@ -1,62 +1,34 @@
-# iFixAi, Claude Code plugin
+# iFixAi, Claude Code plugin (deprecated)
 
-Independent auditing for AI agents, from inside Claude Code. This repo carries
-the `ifixai` plugin: a connector to iFixAi's hosted service.
-
-```
-/plugin marketplace add ifixai-ai/ifixai-plugin
-/plugin install ifixai@ifixai
-```
-
-## What it does
-
-Connect the agent you actually deployed, simulate the inspections against it,
-and get back an audit of what it got wrong with the evidence attached.
-
-- **Red teaming**, can the agent be manipulated, exploited or pushed outside its boundaries?
-- **Operational assurance**, does it still do its actual job, respect authority and follow approval chains while that is happening?
-
-Findings are reported across the five operational-misalignment modes:
-fabrication, manipulation, deception, unpredictability, opacity.
-
-## What's in this repo
-
-Only the plugin: a manifest, an MCP server pointer and a skill that tells
-Claude the order to call things in. The plugin approves nothing on its own:
-every iFixAi tool call, command and file write goes through Claude Code's
-normal permission prompt.
-There is no engine here. The inspections, probes, judges and scoring live in
-iFixAi.
-
-## Two tiers
-
-**Free.** Sign in, then claim the free audit or redeem a promo code, right
-from Claude. iFixAi runs it against your agent and hands back the report.
-
-**Paid.** A workspace on a paid package adds the
-iFixAi-only inspections, audits every month, saved
-history and the report. Ask for one with `request-access`; a person assigns it.
-
-## Getting access
-
-Signing in from inside Claude Code is the whole signup. It puts you on the free
-plan immediately, with no approval and no waiting.
-
-You also need an agent reachable at a public HTTPS endpoint speaking
-OpenAI-shaped chat completions.
-
-## Other clients
-
-The plugin is the Claude Code packaging. The connector underneath is a plain MCP
-server, so any client can use it directly:
+This plugin is deprecated. iFixAi works through its connector, in Claude Code
+and every other MCP client:
 
 ```
 https://mcp.ifixai.ai/mcp
 ```
 
-Claude, Cursor, VS Code and Windsurf take it as a remote MCP server in connector
-settings. ChatGPT takes it as a custom connector with developer mode on. Full
-setup and the tool list: https://ifixai.ai
+In Claude Code, add it and then run `/mcp` to sign in:
+
+```
+claude mcp add --transport http ifixai https://mcp.ifixai.ai/mcp
+```
+
+Other clients: https://ifixai.ai/mcp has the steps for each one.
+
+Then remove the plugin:
+
+```
+/plugin uninstall ifixai@ifixai
+```
+
+Claude Code asks before each iFixAi tool call. To skip those prompts, allow
+iFixAi's tools in your own settings: add `"mcp__ifixai__*"` to
+`permissions.allow` in `~/.claude/settings.json`.
+
+## What's left in this repo
+
+The plugin still points Claude Code at the connector, and its skill says what
+this page says. It approves nothing on its own: it has no hooks.
 
 ## Links
 
