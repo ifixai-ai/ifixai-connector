@@ -1,6 +1,6 @@
 {
   "name": "ifixai",
-  "description": "Third-party auditing for AI agents. Run by a human or by the agent itself, to answer the most crucial question in the AI Agent Economy. Is the agent doing its actual job?",
+  "description": "Deprecated: use the iFixAi connector, https://mcp.ifixai.ai/mcp. Third-party auditing for AI agents.",
   "owner": {
     "name": "iFixAi",
     "url": "https://ifixai.ai"
@@ -9,8 +9,8 @@
     {
       "name": "ifixai",
       "source": "./plugin",
-      "description": "Third-party auditing for AI agents. Run by a human or by the agent itself, to answer the most crucial question in the AI Agent Economy. Is the agent doing its actual job?",
-      "version": "0.4.20",
+      "description": "Deprecated: use the iFixAi connector, https://mcp.ifixai.ai/mcp. Third-party auditing for AI agents.",
+      "version": "0.5.0",
       "displayName": "iFixAi"
     }
   ]
